@@ -65,6 +65,23 @@ locals {
   }
 }
 
+locals {
+  # The helm provider upgrades a release built from a local chart only when
+  # its values or the chart's version change, never when only a template does,
+  # and these charts' versions never move: a fixed template would never reach
+  # an installed release. Every release passes the digest of its chart's files
+  # as a value, which turns any change to the chart into a values change, and
+  # so into an upgrade.
+  chart_digests = {
+    application = sha256(join("\n", [
+      for f in sort(fileset("${path.module}/charts/application", "**")) : "${f}:${filesha256("${path.module}/charts/application/${f}")}"
+    ]))
+    inputs = sha256(join("\n", [
+      for f in sort(fileset("${path.module}/charts/inputs", "**")) : "${f}:${filesha256("${path.module}/charts/inputs/${f}")}"
+    ]))
+  }
+}
+
 # The terraform-reconciled half: vars and namespaces change through this
 # root's applies. Absent when the application has neither.
 resource "helm_release" "inputs" {
@@ -77,9 +94,10 @@ resource "helm_release" "inputs" {
 
   values = [
     yamlencode({
-      name       = var.name
-      vars       = var.vars
-      namespaces = sort(tolist(var.namespaces))
+      name        = var.name
+      chartDigest = local.chart_digests.inputs
+      vars        = var.vars
+      namespaces  = sort(tolist(var.namespaces))
     })
   ]
 
@@ -104,6 +122,7 @@ resource "helm_release" "seed" {
   values = [
     yamlencode({
       name        = var.name
+      chartDigest = local.chart_digests.application
       url         = var.image.url
       semver      = local.seed_semver
       includeTag  = local.seed_include_tag

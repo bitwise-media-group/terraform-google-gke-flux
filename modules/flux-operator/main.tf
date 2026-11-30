@@ -283,6 +283,23 @@ resource "helm_release" "flux_instance" {
   depends_on = [helm_release.flux_operator, helm_release.cluster_inputs]
 }
 
+locals {
+  # The helm provider upgrades a release built from a local chart only when
+  # its values or the chart's version change, never when only a template does,
+  # and these charts' versions never move: a fixed template would never reach
+  # an installed release. Every release passes the digest of its chart's files
+  # as a value, which turns any change to the chart into a values change, and
+  # so into an upgrade.
+  chart_digests = {
+    cluster_inputs = sha256(join("\n", [
+      for f in sort(fileset("${path.module}/charts/cluster-inputs", "**")) : "${f}:${filesha256("${path.module}/charts/cluster-inputs/${f}")}"
+    ]))
+    application = sha256(join("\n", [
+      for f in sort(fileset("${path.module}/../application/charts/application", "**")) : "${f}:${filesha256("${path.module}/../application/charts/application/${f}")}"
+    ]))
+  }
+}
+
 resource "helm_release" "cluster_inputs" {
   name      = "cluster-inputs"
   namespace = var.namespace
@@ -292,6 +309,7 @@ resource "helm_release" "cluster_inputs" {
   values = [
     yamlencode(merge(
       {
+        chartDigest     = local.chart_digests.cluster_inputs
         clusterVars     = var.cluster_vars
         applicationVars = var.application_vars
         namespaces      = var.namespaces
@@ -329,6 +347,7 @@ resource "helm_release" "application" {
   values = [
     yamlencode({
       name        = each.key
+      chartDigest = local.chart_digests.application
       url         = each.value.url
       semver      = each.value.semver
       path        = each.value.path

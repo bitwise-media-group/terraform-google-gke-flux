@@ -47,6 +47,13 @@ run "platform_image_seed" {
     error_message = "the seed is the module's local application chart (shared with the cluster root)"
   }
 
+  # A template-only change to the chart must still upgrade the release: the
+  # helm provider diffs values and the chart version, never templates.
+  assert {
+    condition     = can(regex("^[0-9a-f]{64}$", yamldecode(helm_release.seed.values[0]).chartDigest))
+    error_message = "the seed passes its chart's content digest, so a template change upgrades the release"
+  }
+
   # The registry, never the cloud, picks the listing and pull dialect.
   assert {
     condition     = output.tag_provider == "GARArtifactTag" && output.oci_provider == "gcp"
