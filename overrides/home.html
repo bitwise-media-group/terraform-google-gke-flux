@@ -1,0 +1,427 @@
+<!--
+ Copyright 2026 BitWise Media Group Ltd
+ SPDX-License-Identifier: MIT
+-->
+
+{#- overrides/home.html — custom landing for the terraform-google-gke-flux docs. The toolchain docs landing's layout (hero,
+terminal showcase, marquee, connected feature grid, module cards, steps) rendered in the parent BitWise Media Group
+palette — terracotta on cream, warm charcoal in dark mode — via the scheme-scoped --bw-* tokens in
+docs/stylesheets/extra.css. Injected full-bleed between the header and the page body via the `tabs` block; the article
+`content` block is emptied, index.md sets `hide: [navigation, toc]`, and extra.css drops the empty .md-content on this
+page. -#}
+{% extends "main.html" %}
+{% block tabs %}
+{{ super() }}
+<div class="tc">
+    <!-- HERO -->
+    <header class="tc-hero">
+        <div class="tc-hero__grid"></div>
+        <div class="tc-hero__glow"></div>
+        <img class="tc-hero__mark" src="{{ 'assets/logo-mark.svg' | url }}" alt="" aria-hidden="true" />
+        <div class="tc-hero__inner">
+            <div class="tc-kicker"><span class="tc-dot"></span>// GKE · Dataplane V2 · Workload Identity · Flux</div>
+            <h1 class="tc-title">One apply.<br /><em>A signed GitOps cluster.</em></h1>
+            <p class="tc-lede">
+                Terraform modules that take a Google Cloud project to a GKE Standard cluster running <b>Dataplane V2</b>
+                and <b>node auto-provisioning</b>, bootstrapped into <code>flux-operator</code> and syncing a
+                cosign-signed platform from Artifact Registry. Applications seed themselves from their own images, and
+                nothing application-specific lives in the cluster module.
+            </p>
+            <div class="tc-term">
+                <div class="tc-term__bar">
+                    <span class="tc-dots"><i></i><i></i><i></i></span><span>zsh — examples/complete</span>
+                </div>
+                <div class="tc-copy">
+                    <span class="tc-p">$</span>
+                    <code>terraform init</code>
+                    <div class="md-code__nav">
+                        <button class="md-code__button" type="button" data-md-type="copy" title="Copy to clipboard"
+                            aria-label="Copy to clipboard"></button>
+                    </div>
+                </div>
+                <div class="tc-copy">
+                    <span class="tc-p">$</span>
+                    <code>terraform apply</code>
+                    <div class="md-code__nav">
+                        <button class="md-code__button" type="button" data-md-type="copy" title="Copy to clipboard"
+                            aria-label="Copy to clipboard"></button>
+                    </div>
+                </div>
+            </div>
+            <div class="tc-cta">
+                <a class="tc-btn tc-btn--primary" href="{{ 'getting-started/' | url }}">
+                    Get started
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                    </svg>
+                </a>
+                <a class="tc-btn tc-btn--secondary" href="{{ 'concepts/architecture/' | url }}">How it works</a>
+                <a class="tc-btn tc-btn--ghost" href="{{ config.repo_url }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path
+                            d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 4 5 4 5 4c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 11c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                        <path d="M9 18c-4.51 2-5-2-7-2" />
+                    </svg>
+                    Browse the code
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- TERMINAL SHOWCASE -->
+    <section class="tc-shot">
+        <div class="tc-shot__frame">
+            <div class="tc-shot__bar">
+                <span class="tc-dots"><i></i><i></i><i></i></span>
+                <span class="tc-title-sm">platform-x · terraform apply</span>
+                <span class="tc-live">● bootstrap</span>
+            </div>
+            <div class="tc-panes">
+                <div class="tc-pane">
+                    <div class="tc-pane__head"><b>1</b><span>main.tf</span></div>
+                    <div class="tc-pane__body tc-toml">
+                        <div><span class="s">module</span> <span class="v">"cluster"</span> {</div>
+                        <div>&nbsp;&nbsp;<span class="k">source</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = <span class="v">".../terraform-google-gke-flux"</span></div>
+                        <div>&nbsp;&nbsp;<span class="k">name</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = <span class="v">"platform-x"</span></div>
+                        <div>&nbsp;&nbsp;<span class="k">project</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = <span class="k">var</span>.project</div>
+                        <div>&nbsp;&nbsp;<span class="k">location</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = <span class="v">"europe-west2"</span> <span class="cmt"># regional; a zone for zonal</span></div>
+                        <div>&nbsp;&nbsp;<span class="k">network</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = <span class="k">var</span>.network <span class="cmt"># the shared-VPC subnet</span></div>
+                        <div>&nbsp;&nbsp;<span class="k">platform_registry</span>&nbsp; = <span class="k">var</span>.platform_registry</div>
+                        <div>&nbsp;&nbsp;<span class="k">signed_identity</span>&nbsp;&nbsp;&nbsp; = <span class="k">var</span>.signed_identity</div>
+                        <div>&nbsp;</div>
+                        <div>&nbsp;&nbsp;<span class="k">platform_components</span> = [<span class="v">"flux-web"</span>, <span class="v">"arc"</span>]</div>
+                        <div>&nbsp;&nbsp;<span class="k">applications</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = { <span class="k">patchy</span> = <span class="k">local</span>.patchy.application }</div>
+                        <div>}</div>
+                    </div>
+                </div>
+                <div class="tc-pane">
+                    <div class="tc-pane__head"><b>2</b><span>one apply</span></div>
+                    <div class="tc-pane__body">
+                        <div class="tc-dim">$ terraform apply <span class="tc-blink"></span></div>
+                        <div class="tc-run"><span class="t">01</span><span class="d">google_container_cluster · Dataplane V2, private nodes</span><span class="ok">✓</span></div>
+                        <div class="tc-run"><span class="t">02</span><span class="d">node service account · least-privilege roles</span><span class="ok">✓</span></div>
+                        <div class="tc-run"><span class="t">03</span><span class="d">system node pool · role=system</span><span class="ok">✓</span></div>
+                        <div class="tc-run"><span class="t">04</span><span class="d">workload identity grants · direct principals</span><span class="ok">✓</span></div>
+                        <div class="tc-run"><span class="t">05</span><span class="d">gateway address · dns zone lookup</span><span class="ok">✓</span></div>
+                        <div class="tc-run"><span class="t">06</span><span class="d">flux-operator · cluster-inputs · flux-instance</span><span class="ok">✓</span></div>
+                        <div class="tc-run"><span class="t">07</span><span class="d">application seeds · patchy-manifests</span><span class="ok">✓</span></div>
+                        <div class="tc-pane__sep tc-ok">→ platform reconciling from oci://…/manifests/platform</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="tc-shot__cap">
+            Terraform owns <b>Google Cloud and the bootstrap</b>. Flux owns <b>everything in the cluster</b> after it. The two
+            meet in a single <code>cluster-vars</code> ConfigMap.
+        </p>
+    </section>
+
+    <!-- MARQUEE -->
+    {#- What a cluster runs and is built from. Rendered twice so the translateX(-50%) scroll loops seamlessly;
+    aria-hidden because it is decorative and would otherwise be announced twice. -#}
+    {% set tc_marquee = ["GKE Standard", "Dataplane V2", "Gateway API", "Node auto-provisioning", "flux-operator",
+    "FluxInstance", "ResourceSet", "Kyverno", "cert-manager", "external-dns", "dex", "cosign", "Fulcio", "Cloud KMS",
+    "Artifact Registry", "Workload Identity", "Workforce Identity", "Secret Manager", "Cloud DNS", "Cloud NAT"] %}
+    <div class="tc-marquee" aria-hidden="true">
+        <div class="tc-marquee__track">
+            {% for i in [1, 2] %}{% for m in tc_marquee %}<span>{{ m }}</span>{% endfor %}{% endfor %}
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <section class="tc-stats-wrap">
+        <div class="tc-stats">
+            <div class="tc-stat"><b>7</b><small>modules</small></div>
+            <div class="tc-stat"><b class="tc-ink">1</b><small>apply to bootstrap</small></div>
+            <div class="tc-stat"><b>2</b><small>signing modes</small></div>
+            <div class="tc-stat"><b class="tc-ink">0</b><small>applies per app release</small></div>
+        </div>
+    </section>
+
+    <!-- WHAT YOU GET -->
+    <section class="tc-section">
+        <h2 class="tc-eyebrow">// WHAT THE CLUSTER MODULE BUILDS</h2>
+        <p class="tc-lead">A cluster that can be destroyed and recreated freely, with everything durable kept outside it.</p>
+        <div class="tc-conn tc-grid-3">
+            <div class="tc-feat">
+                <div class="tc-glyph" style="background: var(--bw-orange)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="5" r="2" />
+                        <circle cx="5" cy="19" r="2" />
+                        <circle cx="19" cy="19" r="2" />
+                        <path d="M12 7v4M12 11l-5.5 6.5M12 11l5.5 6.5" />
+                    </svg>
+                </div>
+                <h3>Dataplane V2, VPC-native</h3>
+                <p>
+                    GKE's built-in Cilium on a shared-VPC subnet, with private nodes behind Cloud NAT. One global static IP
+                    fronts the Gateway API, and it can live outside the cluster so a recreate serves the same domain.
+                </p>
+            </div>
+            <div class="tc-feat">
+                <div class="tc-glyph" style="background: var(--bw-orange-2)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+                        <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+                        <line x1="6" x2="6.01" y1="6" y2="6" />
+                        <line x1="6" x2="6.01" y1="18" y2="18" />
+                    </svg>
+                </div>
+                <h3>Auto-provisioned capacity</h3>
+                <p>
+                    A small always-on <code>system</code> pool carries the controllers. Node auto-provisioning scales
+                    everything else, and <code>modules/node-pool</code> adds dedicated pools where they're needed.
+                </p>
+            </div>
+            <div class="tc-feat">
+                <div class="tc-glyph" style="background: var(--bw-amber)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                        <path d="M3 3v5h5" />
+                        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                        <path d="M16 16h5v5" />
+                    </svg>
+                </div>
+                <h3>Flux from the first apply</h3>
+                <p>
+                    flux-operator, one <code>FluxInstance</code> and a platform entrypoint image. Flux then adopts every
+                    release Terraform bootstrapped, so upgrades ship by publishing, never by apply.
+                </p>
+            </div>
+            <div class="tc-feat">
+                <div class="tc-glyph" style="background: var(--bw-green)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path
+                            d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                        <path d="m9 12 2 2 4-4" />
+                    </svg>
+                </div>
+                <h3>Signed end to end</h3>
+                <p>
+                    Charts, images and manifests are cosign-signed, keyless by default or with Cloud KMS. They're verified by
+                    flux before they sync and by Kyverno at admission.
+                </p>
+            </div>
+            <div class="tc-feat">
+                <div class="tc-glyph" style="background: var(--bw-orange)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="7.5" cy="15.5" r="5.5" />
+                        <path d="m21 2-9.6 9.6" />
+                        <path d="m15.5 7.5 3 3L22 7l-3-3" />
+                    </svg>
+                </div>
+                <h3>Direct Workload Identity</h3>
+                <p>
+                    Workloads get roles as federated <code>principal://</code> members of their Kubernetes service account.
+                    No Google service accounts, no annotations, and Secret Manager grants stay on the secret.
+                </p>
+            </div>
+            <div class="tc-feat">
+                <div class="tc-glyph" style="background: var(--bw-orange-2)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m7.5 4.27 9 5.15" />
+                        <path
+                            d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                        <path d="m3.3 7 8.7 5 8.7-5" />
+                        <path d="M12 22V12" />
+                    </svg>
+                </div>
+                <h3>Self-owning applications</h3>
+                <p>
+                    Each application is its own signed image. Terraform seeds it once, and the image adopts its seed, so
+                    releasing an application never needs <code>terraform apply</code>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULES -->
+    <section class="tc-section">
+        <h2 class="tc-eyebrow">// THE MODULES</h2>
+        <p class="tc-lead">One cluster module, plus the building blocks around it. Each page ends with its generated
+            reference.</p>
+        <div class="tc-arch-grid">
+            <a class="tc-arch" href="{{ 'modules/cluster/' | url }}">
+                <span class="tc-arch__name">cluster</span>
+                <p>GKE Standard, the system and node pools, workload identity, SSO, kubectl through dex and the flux bootstrap.</p>
+                <code>/</code>
+            </a>
+            <a class="tc-arch" href="{{ 'modules/artifact-store/' | url }}">
+                <span class="tc-arch__name">artifact-store</span>
+                <p>The <code>platform</code> Artifact Registry repository, its cleanup policies and the GitHub publishers.</p>
+                <code>modules/artifact-store</code>
+            </a>
+            <a class="tc-arch" href="{{ 'modules/kms-signing-key/' | url }}">
+                <span class="tc-arch__name">kms-signing-key</span>
+                <p>An asymmetric Cloud KMS signing key for cosign, for KMS signing mode.</p>
+                <code>modules/kms-signing-key</code>
+            </a>
+            <a class="tc-arch" href="{{ 'modules/sso-secrets/' | url }}">
+                <span class="tc-arch__name">sso-secrets</span>
+                <p>Durable Secret Manager containers for the dex connector's credentials.</p>
+                <code>modules/sso-secrets</code>
+            </a>
+            <a class="tc-arch" href="{{ 'modules/application/' | url }}">
+                <span class="tc-arch__name">application</span>
+                <p>One application published to an existing cluster from a root of its own.</p>
+                <code>modules/application</code>
+            </a>
+            <a class="tc-arch tc-arch--common" href="{{ 'modules/flux-operator/' | url }}">
+                <span class="tc-arch__name">flux-operator</span>
+                <p>Internal: the bootstrap helm releases and the flux controllers' registry grants.</p>
+                <code>modules/flux-operator</code>
+            </a>
+            <a class="tc-arch tc-arch--common" href="{{ 'modules/node-pool/' | url }}">
+                <span class="tc-arch__name">node-pool</span>
+                <p>One GKE node pool: the system pool, the cluster's extras and an application's own.</p>
+                <code>modules/node-pool</code>
+            </a>
+        </div>
+    </section>
+
+    <!-- THE CONTRACT -->
+    <section class="tc-section">
+        <h2 class="tc-eyebrow">// ONE CONTRACT WITH THE PLATFORM</h2>
+        <p class="tc-lead--sm">Every fact the manifests need arrives in the <code>cluster-vars</code> ConfigMap.</p>
+        <div class="tc-cmdcard">
+            <div class="tc-cmdcard__bar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="4 17 10 11 4 5" />
+                    <line x1="12" x2="20" y1="19" y2="19" />
+                </svg>
+                <span>kubectl -n flux-system get configmap cluster-vars</span>
+            </div>
+            <div class="tc-cmdcard__list">
+                <div class="tc-cmdrow">
+                    <code>PLATFORM_COMPONENTS</code><span class="cmt"># the electable tier the entrypoint ranges over</span>
+                </div>
+                <div class="tc-cmdrow">
+                    <code>FLUX_SYNC_URL</code><span class="cmt"># the entrypoint, so a running cluster can be re-pointed</span>
+                </div>
+                <div class="tc-cmdrow">
+                    <code>PLATFORM_DOMAIN</code><span class="cmt"># the hostname every route hangs off</span>
+                </div>
+                <div class="tc-cmdrow">
+                    <code>SIGNED_IDENTITY_*</code><span class="cmt"># the cosign identities flux and Kyverno verify against</span>
+                </div>
+                <div class="tc-cmdrow">
+                    <code>GCP_PROJECT</code><span class="cmt"># the project, its number and region</span>
+                </div>
+                <div class="tc-cmdrow">
+                    <code>RBAC_GROUP_*</code><span class="cmt"># the subjects each platform role binds</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THREE STEPS -->
+    <section class="tc-section tc-section--last">
+        <h2 class="tc-eyebrow">// THREE STEPS TO A PLATFORM</h2>
+        <div class="tc-conn tc-steps">
+            <div class="tc-step">
+                <div class="tc-step__body">
+                    <div class="tc-step__num">01</div>
+                    <h3>Store</h3>
+                    <p>Apply the artifact store once in the platform project. Publishers push and sign into it.</p>
+                    <a class="tc-step__alt" href="{{ 'modules/artifact-store/' | url }}">artifact-store
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+                <div class="tc-cmd">
+                    <span class="tc-p">$</span>
+                    <code>terraform -chdir=examples/artifact-store apply</code>
+                    <div class="md-code__nav">
+                        <button class="md-code__button" type="button" data-md-type="copy" title="Copy to clipboard"
+                            aria-label="Copy to clipboard"></button>
+                    </div>
+                </div>
+            </div>
+            <div class="tc-step">
+                <div class="tc-step__body">
+                    <div class="tc-step__num">02</div>
+                    <h3>Publish</h3>
+                    <p>
+                        flux-containers mirrors and signs every chart and image. flux-manifests publishes the signed
+                        platform entrypoint as an edge build.
+                    </p>
+                    <a class="tc-step__alt" href="{{ 'concepts/supply-chain/' | url }}">release channels
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+                <div class="tc-cmd">
+                    <span class="tc-p">$</span>
+                    <code>terraform -chdir=examples/artifact-store output manifest_publishers</code>
+                    <div class="md-code__nav">
+                        <button class="md-code__button" type="button" data-md-type="copy" title="Copy to clipboard"
+                            aria-label="Copy to clipboard"></button>
+                    </div>
+                </div>
+            </div>
+            <div class="tc-step">
+                <div class="tc-step__body">
+                    <div class="tc-step__num">03</div>
+                    <h3>Cluster</h3>
+                    <p>One apply: the cluster, its node pools, the workload grants, flux, the platform and the application seeds.</p>
+                    <a class="tc-step__alt" href="{{ 'getting-started/bootstrap/' | url }}">Bootstrap a platform
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+                <div class="tc-cmd">
+                    <span class="tc-p">$</span>
+                    <code>terraform -chdir=examples/complete apply</code>
+                    <div class="md-code__nav">
+                        <button class="md-code__button" type="button" data-md-type="copy" title="Copy to clipboard"
+                            aria-label="Copy to clipboard"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<script>
+    // Wire the landing-page copy buttons. Delegated on document so it survives instant navigation; scoped to
+    // .tc-copy / .tc-cmd so it never touches zensical's own code-block copy buttons. Strips the leading "$ " prompt,
+    // then reuses zensical's own snackbar element so the feedback matches the native code-block copy button exactly.
+    document.addEventListener("click", function (e) {
+        var btn = e.target.closest(".tc-copy .md-code__button, .tc-cmd .md-code__button");
+        if (!btn) return;
+        var row = btn.closest(".tc-copy, .tc-cmd");
+        var code = row && row.querySelector("code");
+        if (!code) return;
+        navigator.clipboard.writeText(code.textContent.replace(/^\s*\$\s+/, "")).then(function () {
+            btn.focus();
+            var dialog = document.querySelector("[data-md-component=dialog]");
+            if (!dialog) return;
+            (dialog.querySelector(".md-dialog__inner") || dialog).textContent = "Copied to clipboard";
+            dialog.classList.add("md-dialog--active");
+            window.clearTimeout(dialog.tcResetTimer);
+            dialog.tcResetTimer = window.setTimeout(function () {
+                dialog.classList.remove("md-dialog--active");
+            }, 2000);
+        });
+    });
+</script>
+{% endblock %}
+{% block content %}{% endblock %}

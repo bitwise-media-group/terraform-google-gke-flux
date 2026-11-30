@@ -19,6 +19,7 @@ The local `charts/cluster-inputs` chart delivers the terraform ↔ platform cont
 with `GARArtifactTag` and pulled as provider `gcp` under the platform registry (`OCIArtifactTag` / `generic`
 elsewhere).
 
+<!-- --8<-- [start:tf-docs] -->
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
@@ -77,3 +78,4 @@ No modules.
 | cluster\_vars\_configmap | Name of the cluster-vars ConfigMap the platform substitutes from. |
 | namespace | The flux namespace, once the flux-operator release has created it. |
 <!-- END_TF_DOCS -->
+<!-- --8<-- [end:tf-docs] -->

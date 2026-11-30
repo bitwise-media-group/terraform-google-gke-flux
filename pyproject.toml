@@ -1,0 +1,17 @@
+# Copyright 2026 BitWise Media Group Ltd
+# SPDX-License-Identifier: MIT
+
+# The terraform-google-gke-flux documentation site (Zensical via uv). Not a Python
+# package: no [build-system], so nothing here is built but the site itself.
+[project]
+name = "terraform-google-gke-flux-docs"
+version = "0.1.0"
+description = "Documentation site for terraform-google-gke-flux, built with Zensical."
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "BitWise Media Group Ltd.", email = "oss@bitwisemedia.uk" }]
+dependencies = [
+  "zensical>=0.0.53",
+]

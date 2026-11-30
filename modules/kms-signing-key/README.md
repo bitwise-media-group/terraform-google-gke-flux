@@ -21,6 +21,7 @@ change (new key, re-sign, re-point verifiers), not a background task. Accordingl
 the Cloud KMS maximum, since destroying the key permanently breaks verification of everything it ever signed — and the
 key ring itself is permanent either way, as Cloud KMS never deletes rings.
 
+<!-- --8<-- [start:tf-docs] -->
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
@@ -72,3 +73,4 @@ No modules.
 | key\_ring\_name | Full resource name of the key ring — permanent once created, since Cloud KMS never deletes rings. |
 | public\_key\_pem | PEM-encoded public half of the signing key, for offline verification (cosign verify --key cosign.pub) or committing next to the artifacts it verifies. Not secret. |
 <!-- END_TF_DOCS -->
+<!-- --8<-- [end:tf-docs] -->

@@ -47,6 +47,7 @@ root **or** in its own root, never both. The helm release names collide loudly -
 another release owns - but the IAM members don't: an IAM member binding is shared, so if two roots declare the same
 (member, role) pair, destroying either one removes it for both.
 
+<!-- --8<-- [start:tf-docs] -->
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
@@ -97,3 +98,4 @@ No modules.
 | tag\_provider | The tag-listing provider the registry selected: GARArtifactTag under the platform prefix, OCIArtifactTag elsewhere. |
 | workload\_members | The direct Workload Identity Federation principal of each workload\_grants entry, keyed as workload\_grants - for<br/>granting these identities further access resource-side (a secret container's accessor, a bucket's reader). |
 <!-- END_TF_DOCS -->
+<!-- --8<-- [end:tf-docs] -->

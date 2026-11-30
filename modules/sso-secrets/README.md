@@ -50,6 +50,7 @@ module "sso_secrets" {
 }
 ```
 
+<!-- --8<-- [start:tf-docs] -->
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
@@ -92,3 +93,4 @@ No modules.
 | ---- | ----------- |
 | secrets | The created containers, keyed by unprefixed container name: the full resource id, the (prefixed) secret\_id for<br/>wiring further IAM in the caller (e.g. a maintainer's secretVersionAdder rotation grant), and the sync principal<br/>granted accessor. Every container's versions are added out of band: gcloud secrets versions add <secret\_id><br/>--data-file=-. |
 <!-- END_TF_DOCS -->
+<!-- --8<-- [end:tf-docs] -->

@@ -53,6 +53,7 @@ module "arc_amd64" {
 
 `local.cluster` is the cluster root's `application_target` output (e.g. read through `terraform_remote_state`).
 
+<!-- --8<-- [start:tf-docs] -->
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
@@ -111,3 +112,4 @@ No modules.
 | name | The node pool's name - the value workloads pin with the cloud.google.com/gke-nodepool label. |
 | taints | Kubernetes taints every node in the pool carries (as configured; GKE's own Arm taint is not listed). |
 <!-- END_TF_DOCS -->
+<!-- --8<-- [end:tf-docs] -->

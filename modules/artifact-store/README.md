@@ -64,6 +64,7 @@ distribution; `signing_kms_key_name` switches the publishers to a Cloud KMS key.
 against the publishing workflows' certificate identities — the `signed_identity_subjects` and `manifest_publishers`
 outputs have the exact regexps.
 
+<!-- --8<-- [start:tf-docs] -->
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
@@ -128,3 +129,4 @@ No modules.
 | signing\_kms\_key\_name | The Cloud KMS signing key the publishers sign with (null in keyless mode) — feed it to the cluster module's signed\_identity.kms\_key\_name so verification matches. |
 | workload\_identity\_provider | Full WIF provider resource name — the workload\_identity\_provider input of google-github-actions/auth (set as the GOOGLE\_WORKLOAD\_IDENTITY\_PROVIDER repo variable in the publishing repos). |
 <!-- END_TF_DOCS -->
+<!-- --8<-- [end:tf-docs] -->

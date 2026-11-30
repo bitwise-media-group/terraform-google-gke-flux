@@ -5,6 +5,10 @@ Registry — a generic platform substrate on Google Cloud that any number of app
 published onto as their own signed manifest images. The GKE analogue of [terraform-aws-eks-flux], sharing its
 cloud-neutral contract.
 
+Full documentation - how each module works, the bootstrap order, the terraform ↔ flux contract and every module's
+generated reference - lives at <https://oss.bitwisemedia.uk/terraform-google-gke-flux/>, built from `docs/` in this
+repo (`make serve` previews it locally).
+
 Three repos make the platform:
 
 | repo                                 | role                                                                                              |
@@ -403,8 +407,13 @@ alone, so bump the version in the same apply to keep both halves of the pair in 
 
 ## Development
 
-`make help` lists tasks (`fmt`, `lint`, `test`, `docs`, `pr`). The toolchain submodule (`.mise/`) pins every tool;
-`mise trust --all` once per clone.
+`make help` lists tasks (`fmt`, `lint`, `test`, `docs`, `build`, `serve`, `pr`). The toolchain submodule (`.mise/`)
+pins every tool; `mise trust --all` once per clone.
+
+The documentation site is [Zensical] (`zensical.toml`, `docs/`, `overrides/`, via uv from `pyproject.toml`/`uv.lock`):
+`make build` renders it into `site/` (CI runs this on every pull request) and `make serve` previews it. Its module
+reference pages embed the terraform-docs block below (and each `modules/*/README.md`'s) through the `tf-docs` snippet
+markers around it, so keep those two comment lines in place.
 
 [flux-operator]: https://github.com/controlplaneio-fluxcd/flux-operator
 [patchy]: https://github.com/bitwise-media-group/patchy
@@ -412,7 +421,9 @@ alone, so bump the version in the same apply to keep both halves of the pair in 
 [terraform-aws-eks-flux]: https://github.com/bitwise-media-group/terraform-aws-eks-flux
 [flux-containers]: https://github.com/bitwise-media-group/flux-containers
 [flux-manifests]: https://github.com/bitwise-media-group/flux-manifests
+[Zensical]: https://zensical.org/
 
+<!-- --8<-- [start:tf-docs] -->
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
@@ -524,3 +535,4 @@ alone, so bump the version in the same apply to keep both halves of the pair in 
 | workload\_identity\_pool | The cluster's workload identity pool (<project>.svc.id.goog). |
 | workload\_members | The direct Workload Identity Federation principal of every workload grant this module binds, keyed as in<br/>iam.tf: the platform grants and each workload\_grants entry (by its key). For granting these identities further<br/>access resource-side (a secret container's accessor, a bucket's reader). |
 <!-- END_TF_DOCS -->
+<!-- --8<-- [end:tf-docs] -->
