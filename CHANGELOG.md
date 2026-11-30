@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/bitwise-media-group/terraform-google-gke-flux/compare/v0.1.0...v0.1.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* upgrade local-chart releases when their chart changes ([8a3c0d0](https://github.com/bitwise-media-group/terraform-google-gke-flux/commit/8a3c0d09385b193d078f8731c30aa0a41569c714))
+
 ## 0.1.0 (2026-11-30)
 
 
