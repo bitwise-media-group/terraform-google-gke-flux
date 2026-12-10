@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/bitwise-media-group/terraform-google-gke-flux/compare/v0.1.1...v0.1.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update bitwise-media-group/github-workflows action to v8.5.1 ([#77](https://github.com/bitwise-media-group/terraform-google-gke-flux/issues/77)) ([06e7edf](https://github.com/bitwise-media-group/terraform-google-gke-flux/commit/06e7edf1f9b524574f181a4d9164f5479d2d5186))
+
 ## [0.1.1](https://github.com/bitwise-media-group/terraform-google-gke-flux/compare/v0.1.0...v0.1.1) (2026-11-30)
 
 
